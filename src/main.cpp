@@ -11,7 +11,7 @@ int main()
     CommandInterpreter interpreter;
     Database db("db", &interpreter);
 
-    printf("Welcome to Team 21's DB! Type SQL commands or 'help' or 'h' to get help, 'quit' or 'q' to exit\n");
+    printf("Welcome to Mini-DB! Type SQL commands or 'help' or 'h' to get help, 'quit' or 'q' to exit\n");
     printf("Note: All SQL commands should end with a semicolon (;)\n");
 
     db.start();

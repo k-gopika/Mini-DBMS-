@@ -12,9 +12,7 @@ class CommandInterpreter;
 class Database
 {
 private:
-    // // the table that is currently being worked on
-    // Table* currentTable;
-
+    
     CommandInterpreter *interpreter;
 
 public:

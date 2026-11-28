@@ -31,7 +31,7 @@ public:
     void printTable(std::vector<std::string> *v_command);
     Table select(std::vector<std::string> v_command);
     void insertCommand(std::vector<std::string> *v_command);
-    // .... more. This file is harder than others.
+    
     //void guessUserInput(std::vector<std::string> v_command);
     void spellingErrorCorrection(std::vector<std::string> *v_command);
     int lcs(std::string a, std::string b);

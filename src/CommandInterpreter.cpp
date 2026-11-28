@@ -98,8 +98,7 @@ int CommandInterpreter::findTable(string tableName)
 {
 	Table *target_table = this->database->getTable(tableName);
 	if (target_table == NULL)
-	{ // 找不到这个table
-		//printf("Error: The name of the table you want to search does not exist in this database.\n", tableName.c_str());
+	{ 
 		return 0;
 	}
 	else
@@ -108,16 +107,16 @@ int CommandInterpreter::findTable(string tableName)
 	}
 }
 
-//只能判别最后一个select子查询
+
 int CommandInterpreter::judgeSelect(std::vector<std::string> v_command){
-      //判断table是否存在
-      int cri = 1;   //有没错误
+      
+      int cri = 1;  
 	  int selectIndex;  //select
       
 	  string temp;
 	  vector<int> selectFrom;
-	  int leftParenthesis = 0;   //左括号的数量
-	  int rightParenthesis = 0;  //右括号的数量
+	  int leftParenthesis = 0;   
+	  int rightParenthesis = 0;  
 	  for (int i = 0; i < v_command.size(); i++)
       {
 		    temp = v_command[i];
@@ -130,14 +129,12 @@ int CommandInterpreter::judgeSelect(std::vector<std::string> v_command){
 					rightParenthesis += 1;
 				}
 			}
-			if (temp.find("select") != string::npos) //考虑到可能有“（select”这种情况出现
-            // if (v_command[i].find("select") != string::npos) //考虑到可能有“（select”这种情况出现
+			if (temp.find("select") != string::npos) 
             {
 				  selectFrom.push_back(i);
                   //break;
             }
-			if (temp.find("from") != string::npos) //考虑到可能有“（select”这种情况出现
-            // if (v_command[i].find("select") != string::npos) //考虑到可能有“（select”这种情况出现
+			if (temp.find("from") != string::npos) 
             {
 				  selectFrom.push_back(i);
                   //break;
@@ -145,14 +142,14 @@ int CommandInterpreter::judgeSelect(std::vector<std::string> v_command){
 
       }
 	 
-	//左/右括号的数量应该等于select的数量 - 1
+	
 	  if ( (leftParenthesis != rightParenthesis) || ( leftParenthesis != (selectFrom.size()/2 - 1) ) || ( rightParenthesis != (selectFrom.size()/2 - 1) )  ){
 			printf("Error: Please write the correct number of left-parentheses('(') and right-parentheses(')') in your input command.\n");
 			cri = 0;
 			return cri;
 	  }
 	  //cout << fromIndex << " ";
-	  int fromIndex = selectFrom[selectFrom.size() - 1];   //最后一个from
+	  int fromIndex = selectFrom[selectFrom.size() - 1];   
 	  int parenthesisIndex = -1;
 	  for (int i = (fromIndex + 1); i < v_command.size(); i++)
       {
@@ -162,7 +159,7 @@ int CommandInterpreter::judgeSelect(std::vector<std::string> v_command){
             }
       }
 
-	  if (parenthesisIndex == -1)   //当然，并不是每个select命令都有括号（即不是嵌套select时）
+	  if (parenthesisIndex == -1)  
 	  {
 			parenthesisIndex = v_command.size() - 1;
 	  }
@@ -179,13 +176,13 @@ int CommandInterpreter::judgeSelect(std::vector<std::string> v_command){
 			if (temp.find("where") != string::npos)
             {
 				  //cout << temp << " ";
-                  whereIndex = i;	 //找与最后一个select在同一个括号内的where的位置索引
+                  whereIndex = i;	 
                   break;
             }
       }
 
       int tableNum;
-      if (whereIndex == -1){  //select语句中没有where
+      if (whereIndex == -1){ 
             // tableNum = parenthesisIndex - fromIndex - 1;
 			tableNum = parenthesisIndex - fromIndex;
       }
@@ -203,13 +200,13 @@ int CommandInterpreter::judgeSelect(std::vector<std::string> v_command){
             {
                   tableName = tableName.substr(0, tableName.length() - 1);
             }
-			while (tableName.find(')') != string::npos)  //没有where跟在后面的话，可能会嵌套很多个）括号,所以要删掉好几个）号
+			while (tableName.find(')') != string::npos) 
             // if (   tableName[tableName.length() - 1] == ',' )
             {
                   tableName = tableName.substr(0, tableName.length() - 1);
             }
             Table *target_table = this->database->getTable(tableName);
-            if (target_table == NULL){  //找不到这个表
+            if (target_table == NULL){  
                   cout << "Error: cannot find the table " << tableName << " in the database." << endl;
                   cri = 0;
                   return cri;
@@ -219,17 +216,17 @@ int CommandInterpreter::judgeSelect(std::vector<std::string> v_command){
             }
       }
 	
-      //判断列名是否存在
+      
       string columnName;
       bool find;
 
-	  //select 列名 from
+
 	  for (int k = 0; k < selectFrom.size()/2; k++)
 	  {
 			selectIndex = selectFrom[k * 2];
 			fromIndex = selectFrom[k * 2 + 1];
 			if (v_command[selectIndex + 1] != "*"){
-				//逐个逐个列名找
+				
 				for (int i = (selectIndex + 1); i < fromIndex; i++){
 					find = false;
 					columnName = v_command[i];
@@ -1163,7 +1160,7 @@ the databse system will ask the user whether he/she means "create table"
 void CommandInterpreter::spellingErrorCorrection(std::vector<std::string> *v_command)
 {
 
-	// 这个函数用来与lcs函数共同完成对于拼写错误的改正与纠错，注意，它只能纠错第一个单词！具体方法见lcs函数注释。
+	
 	std::string a = v_command->at(0);
 	std::string b = "select";
 	std::string c = "create";
@@ -1172,7 +1169,7 @@ void CommandInterpreter::spellingErrorCorrection(std::vector<std::string> *v_com
 	std::string f = "load";
 	std::string g = "print";
 	std::string h = "help";
-	// 有新的操作时就再往后加
+	
 	std::string i = "/*";
 	std::string j = "quit";
     std::string k = "delete";
@@ -1237,18 +1234,17 @@ void CommandInterpreter::spellingErrorCorrection(std::vector<std::string> *v_com
 
 int CommandInterpreter::lcs(string a, string b)
 {
-	// 计算a，b最长公共子字符串长度。
-	// 这个函数经过测试没有问题
+
 	int n = a.length();
 	int m = b.length();
 	int long_sub = INT_MIN;
 
-	// 新建堆区数据
+	
 	int **arr = new int *[n];
 	for (int i = 0; i < n; ++i)
 		arr[i] = new int[m];
 
-	// 初始化第一列
+
 	for (int i = 0; i < n; ++i)
 	{
 		if (a[i] == b[0])
@@ -1262,7 +1258,7 @@ int CommandInterpreter::lcs(string a, string b)
 		}
 	}
 
-	// 初始化第一列
+
 	for (int j = 0; j < m; ++j)
 	{
 		if (a[0] == b[j])
